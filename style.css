@@ -1,0 +1,35 @@
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+.card {
+  background: linear-gradient(145deg, #1c2541, #3a506b);
+  color: #fff;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  padding: 30px 50px;
+  text-align: center;
+}
+
+.card a {
+  display: inline-block;
+  font-size: 24px;
+  color: #5bc0be;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.card a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 10px #5bc0be;
+}
+
+.card p {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #cbd5e0;
+}

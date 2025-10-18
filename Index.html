@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Artikel (Blog spot) Penyimpanan Data: Eksternal & Internal — Pengertian, Klasifikasi, dan
+      Perbandingan
+    </title>
+  <link rel="icon" type="image/jpeg" href="OIP.jpg">
+    <!-- head cleaned: body content moved to proper place -->
+    <style>
+      :root {
+        /* Restored original dark gradient and accent */
+        --bg: linear-gradient(180deg, #071127 0%, #071026 100%);
+        --card: rgba(255,255,255,0.02);
+        --muted: #94a3b8;
+        --accent: #06b6d4;
+        --text: #e6eef8;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+          Roboto, "Helvetica Neue", Arial;
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      .container {
+        max-width: 980px;
+        margin: 36px auto;
+        padding: 28px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+        border-radius: 12px;
+        box-shadow: 0 6px 30px rgba(2, 6, 23, 0.6);
+      }
+      header {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 1.6rem;
+      }
+      header p {
+        margin: 0;
+        color: var(--muted);
+      }
+      .meta {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      section {
+        margin-top: 22px;
+        padding: 18px;
+        background: rgba(255, 255, 255, 0.01);
+        border-radius: 8px;
+      }
+      h2 {
+        margin: 0 0 8px 0;
+        color: var(--accent);
+      }
+      h3 {
+        margin: 14px 0 8px 0;
+      }
+      ul {
+        margin: 8px 0 8px 20px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+      }
+      th,
+      td {
+        padding: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        text-align: left;
+      }
+      th {
+        background: rgba(255, 255, 255, 0.02);
+        color: var(--muted);
+      }
+      .refs a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      .cta {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      .btn {
+        padding: 10px 14px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #022;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      /* Navbar styles */
+      .navbar{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px;
+        padding:10px 18px;
+        background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+        border-radius:10px;
+        margin: 8px 0 18px 0;
+      }
+      .nav-brand{font-weight:700;color:var(--accent)}
+      .nav-links{display:flex;gap:12px;list-style:none;margin:0;padding:0}
+      .nav-links a{color:var(--text);text-decoration:none;padding:8px;border-radius:6px}
+      .nav-links a:hover{background:rgba(255,255,255,0.02)}
+  .nav-links a.active{background:rgba(6,182,212,0.12);color:var(--accent);font-weight:600;transition:all .18s ease}
+  .nav-links a{transition:background .18s ease,color .18s ease}
+  .nav-toggle{display:none;background:transparent;border:0;color:var(--text);font-size:1.2rem;padding:6px}
+
+  /* Hero/banner */
+  .hero{margin:12px 0 18px 0;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+  .hero-content{max-width:920px;margin:0}
+  .hero h2{margin:0 0 6px 0;color:var(--accent)}
+  .hero p{margin:6px 0;color:var(--muted)}
+  .hero-meta{margin-top:8px;color:var(--muted)}
+  .hero-meta a{color:var(--accent);text-decoration:none;font-weight:600}
+  .hero-meta time{color:var(--muted)}
+
+  /* Mobile behavior */
+      @media (max-width: 800px){
+        .nav-links{display:none;flex-direction:column;background:rgba(255,255,255,0.01);position:absolute;top:64px;right:18px;padding:12px;border-radius:8px;box-shadow:0 8px 20px rgba(2,6,23,0.6)}
+        .nav-links.open{display:flex}
+        .nav-toggle{display:block}
+      }
+      footer {
+        margin-top: 22px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.02);
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      @media (max-width: 600px) {
+        .container {
+          margin: 18px;
+          padding: 16px;
+        }
+      }
+
+      /* Back to top */
+      #backToTop{position:fixed;right:18px;bottom:18px;background:var(--accent);color:#022;border:none;padding:10px 12px;border-radius:8px;display:none;cursor:pointer;box-shadow:0 8px 18px rgba(2,6,23,0.4)}
+      #backToTop:active{transform:translateY(1px)}
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Responsive navbar -->
+      <nav class="navbar" role="navigation" aria-label="Main">
+        <div class="nav-brand">Penyimpanan Data</div>
+        <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#internal-memori">Internal</a></li>
+          <li><a href="#ssd">SSD/HDD</a></li>
+          <li><a href="#compare">Perbandingan</a></li>
+          <li><a href="#recommend">Rekomendasi</a></li>
+          <li><a href="#refs">Referensi</a></li>
+        </ul>
+      </nav>
+      <!-- Hero / Background reason -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-content">
+          <p>Halaman ini dibuat sebagai tugas mata kuliah Arsitektur dan Organisasi Komputer untuk menjelaskan perbedaan dan praktik penggunaan media penyimpanan internal dan eksternal. Tujuannya membantu rekan mahasiswa memahami konsep dasar serta rekomendasi praktis.</p>
+          <p class="hero-meta">Dibuat oleh <a id="authorLink" href="https://instagram.com/username" target="_blank" rel="noopener">Muhammad Naufal Fadhillah</a> • <time datetime="2025-10-10">10 Oktober 2025</time></p>
+        </div>
+      </section>
+      <header>
+        <div>
+          <h1>Penyimpanan Data: Eksternal &amp; Internal</h1>
+          <p class="meta">
+          Penjelasan, klasifikasi, keunggulan dan perbandingan media penyimpanan.
+            
+          </p>
+        </div>
+      </header>
+
+      <section>
+        <h2>Ringkasan Perkembangan</h2>
+        <p>
+          Perkembangan media penyimpanan bergerak dari teknologi
+          <strong>mekanik</strong> → <strong>magnetik</strong> →
+          <strong>optik</strong> → <strong>elektronik/solid-state</strong> → dan
+          kini juga <strong>berbasis jaringan (cloud)</strong>. Setiap generasi
+          menawarkan peningkatan kapasitas, kecepatan, dan portabilitas sesuai
+          kebutuhan pengguna.
+        </p>
+      </section>
+
+      <section>
+        <h2>Penyimpanan Internal</h2>
+        <p>Penyimpanan internal adalah bentuk memori yang dipasang menyatu dengan prosesor. Letak memori internal berada di dalam perangkat sehingga tidak bisa dilihat secara langsung. Jenis memori ini harus ada dalam setiap perangkat seperti smartphone, komputer, dan laptop supaya sistemnya dapat berjalan.</p>
+        <p>Memori internal berfungsi untuk ‘mengingat’ riwayat (history) program atau data yang digunakan selama perangkat beroperasi. Selain itu, memori internal juga berguna untuk menyimpan Operating System (OS) ke dalam perangkat sebagai pinjaman memori saat menjalankan aplikasi atau software.</p>
+        <p>
+          Penyimpanan internal bisa disebut dengan  media yang terpasang langsung di dalam
+          komputer dan berfungsi menyimpan sistem operasi, aplikasi, serta data
+          kerja. Contoh utama:
+        </p>
+        <h3>1. Random Access Memory (RAM)</h3>
+        <p>Mengapa RAM disebut sebagai media penyimpanan utama? Alasannya, RAM menyimpan data, aktivitas, dan software yang sedang berjalan di perangkat. Contohnya, Anda sedang mendesain gambar di software ilustrasi. Data yang sedang dikerjakan disimpan sementara di RAM.</p>
+        <p>RAM bersifat volatile, artinya data di dalamnya akan hilang saat perangkat dimatikan. Oleh karena itu, RAM tidak digunakan untuk penyimpanan jangka panjang. Namun, RAM sangat penting untuk kinerja sistem karena memungkinkan akses cepat ke data yang sedang digunakan.</p>
+        <ul>
+          <li>Teknologi: <strong>DRAM (Dynamic RAM)</strong> dan
+            <strong>SRAM (Static RAM)</strong>.</li>
+          <li>
+            Keunggulan: Akses data sangat cepat → mempercepat kinerja
+            sistem.
+          </li>
+        </ul>
+        <h3>2. Read-Only Memory (ROM)</h3>
+        <p>ROM adalah memori non-volatile yang menyimpan data permanen, seperti firmware atau instruksi dasar untuk booting sistem. Data di ROM tidak dapat diubah atau dihapus oleh pengguna biasa, sehingga aman dari modifikasi yang tidak diinginkan.</p>
+        <p>ROM digunakan untuk menyimpan program yang diperlukan agar perangkat dapat berfungsi dengan benar  setelah dinyalakan. Contohnya, BIOS pada komputer disimpan di ROM.</p>
+        <ul>
+          <li>Teknologi: <strong>Mask ROM</strong>, <strong>EPROM</strong>,
+            <strong>EEPROM</strong>, dan <strong>Flash Memory</strong>.</li>
+          <li>
+            Keunggulan: Data permanen → tidak hilang saat daya mati, aman dari
+            modifikasi.</li>
+        </ul>
+        <h3>3. Solid State Drive (SSD)</h3>
+        <p>SSD dibangun menggunakan rangkaian IC untuk menyimpan data atau file. Jenis ini mulai muncul sejak 1990-an sehingga memiliki kecepatan yang lebih tinggi daripada dua jenis memori internal lainnya. Oleh karena kelebihannya tersebut, SSD kerap digunakan sebagai alternatif ROM dalam menjalankan sebuah sistem bersama RAM.
+SSD juga hadir sebagai perangkat penyimpanan eksternal layaknya Hard Disk Drive (HDD). SSD eksternal biasanya dirancang berukuran lebih kecil sehingga praktis untuk dibawa ke mana pun.
+</p>
+        <ul>
+          <li>Teknologi: <strong>Memori flash (semikonduktor)</strong>.</li>
+          <li>
+            Keunggulan: Tidak ada bagian bergerak → akses jauh lebih cepat,
+            tahan guncangan, hemat energi.
+          </li>
+        </ul>
+      </section>
+  <section id="internal-memori" style="font-family: 'Poppins', sans-serif; line-height: 1.7; color: #e0e0e0; padding: 40px; border-radius: 20px;">
+  <h2 style="color: #5bc0be;">Internal Memori</h2>
+
+  <h3 style="color: #9ad1d4;">a.) Hirarki Memori</h3>
+  <p>Hirarki memori menjelaskan susunan tingkat memori dari yang tercepat hingga yang paling lambat, seperti <b>register → cache → RAM → hard disk</b>. Tujuannya untuk menyeimbangkan kecepatan akses dan kapasitas penyimpanan agar kinerja komputer lebih efisien.</p>
+
+  <h3 style="color: #9ad1d4;">b.) Karakteristik Memori Sistem Komputer</h3>
+  <p>Beberapa karakteristik penting dalam memori antara lain:</p>
+  <ul>
+    <li><b>Location:</b> posisi fisik memori (internal atau eksternal).</li>
+    <li><b>Capacity:</b> jumlah data yang bisa disimpan.</li>
+    <li><b>Unit of Transfer:</b> ukuran data yang dipindahkan dalam satu operasi.</li>
+    <li><b>Metode Akses:</b> cara membaca/menulis data (sequential, direct, atau random).</li>
+    <li><b>Performance:</b> diukur dari waktu akses, siklus, dan bandwidth.</li>
+    <li><b>Physical Type:</b> jenis fisik memori, seperti semikonduktor atau magnetik.</li>
+  </ul>
+
+  <h3 style="color: #9ad1d4;">c.) Cache Memory</h3>
+  <p>Cache adalah memori kecil berkecepatan tinggi yang menyimpan data sementara dari RAM agar prosesor dapat mengaksesnya lebih cepat.</p>
+  <ul>
+    <li><b>Cache Address dan Cache Size:</b> menentukan lokasi serta kapasitas cache.</li>
+    <li><b>Fungsi Pemetaan:</b> cara data RAM ditempatkan di cache.</li>
+    <li><b>Replacement Algorithm:</b> algoritma penggantian data lama dengan yang baru.</li>
+    <li><b>Write Policy:</b> aturan penulisan data kembali ke memori utama.</li>
+  </ul>
+
+  <h3 style="color: #9ad1d4;">d.) Read Only Memory (ROM)</h3>
+  <p>ROM menyimpan data permanen yang tidak hilang saat komputer dimatikan. Jenis-jenisnya meliputi:</p>
+  <ul>
+    <li><b>PROM (Programmable ROM):</b> dapat diprogram satu kali.</li>
+    <li><b>EPROM (Erasable PROM):</b> dapat dihapus dengan sinar UV.</li>
+    <li><b>EEPROM (Electrically Erasable PROM):</b> bisa dihapus dan diprogram ulang secara elektrik.</li>
+  </ul>
+
+  <h3 style="color: #9ad1d4;">e.) Flash Memory</h3>
+  <p>Flash memory merupakan pengembangan dari EEPROM, berkecepatan tinggi dan digunakan dalam <b>flashdisk, SSD, dan kartu memori</b>. Dapat menyimpan data meskipun tanpa daya listrik.</p>
+
+  <h3 style="color: #9ad1d4;">f.)  Random Access Memory (RAM)</h3>
+  <p>RAM adalah memori utama yang dapat diakses secara acak dan bersifat <i>volatile</i> (data hilang jika daya mati). Terdiri dari:</p>
+  <ul>
+    <li><b>Dynamic RAM (DRAM):</b> menyimpan data dalam kapasitor dan perlu disegarkan terus.</li>
+    <li><b>Static RAM (SRAM):</b> lebih cepat dan tidak perlu refresh, biasa digunakan untuk cache.</li>
+  </ul>
+
+  <h3 style="color: #9ad1d4;">g.) Deteksi Kesalahan</h3>
+  <p>Beberapa sistem memori dilengkapi dengan <b>error detection</b> dan <b>correction</b> seperti <b>parity bit</b> atau <b>ECC (Error Correction Code)</b> untuk menjaga keakuratan data.</p>
+</section>
+
+  <div class="container">
+      <h2>  Jadi, Pilih SSD atau HDD?😁
+      </h2>
+      <p> Dalam perbandingan SSD dan HDD, kedua jenis media penyimpanan ini memiliki kelebihan dan kelemahan masing-masing.
+SSD menawarkan performa lebih cepat, keandalan yang lebih baik, dan efisiensi energi, sementara HDD menawarkan kapasitas lebih besar dengan biaya yang lebih rendah.
+Pilihan yang terbaik antara keduanya tergantung pada kebutuhan dan budget-mu. Dalam situasi di mana performa dan kecepatan adalah prioritas, SSD mungkin menjadi pilihan yang lebih baik, sedangkan jika kapasitas besar dengan biaya rendah lebih diutamakan, HDD bisa jadi pilihan ideal buat kamu
+Jadi, kamu tidak dapat menilai kelebihan dan kekurangan SSD dan HDD dari satu sisi aspek saja, ya!</p>
+    </div>
+
+      <section>
+        <h2>Penyimpanan Eksternal</h2>
+        <p>Penyimpanan eksternal adalah bentuk memori berupa perangkat keras (hardware). Data di dalam memori eksternal dapat disimpan secara permanen sehingga tidak hilang saat komputer dimatikan.
+Hardware penyimpanan eksternal lebih beragam, mulai dari flashdisk, CD, DVD, kartu memori, sampai yang terbaru adalah cloud computing. Beberapa hardware tersebut dapat mendukung operasi baca tulis, tetapi ada pula hardware yang hanya bisa melakukan operasi satu kali penulisan.</p>
+        <p>
+          Penyimpanan eksternal digunakan untuk memindahkan data, backup, atau
+          sebagai media distribusi. Berikut klasifikasi beserta sejarah singkat
+          masing-masing:
+        </p>
+
+        <h3>1. Pita Magnetik (Magnetic Tape)</h3>
+        <p>Pita magnetik adalah media penyimpanan yang terbuat dari bahan magnetik dan dilapisi plastik tipis. Teknologi ini sering digunakan dalam kaset rekaman dan membutuhkan tape drive untuk mengakses data. Meski kapasitasnya bisa mencapai 1.2TB, pita magnetik rentan terhadap kerusakan, sehingga kini jarang digunakan.</p>
+        <p>
+          Digunakan sejak era awal komputasi—umumnya untuk backup dan arsip
+          jangka panjang karena biaya yang rendah per byte.
+        </p>
+
+        <h3>2. Floppy Disk (Disket)</h3>
+        <p>Disket atau floppy disk adalah media penyimpanan berbentuk persegi tipis yang dulunya populer. Namun, karena kapasitasnya yang sangat kecil, hanya 1.44MB, perangkat ini kini sudah tidak digunakan lagi. Selain itu, komputer modern sudah tidak lagi menyediakan drive untuk membaca disket.</p>
+        <p>
+          Introduksi oleh IBM pada 1971 (8-inch), berkembang ke format 5¼" dan
+          3½". Pada masanya disket sangat populer untuk transfer file kecil.
+        </p>
+
+        <h3>3. Hard Disk Drive Eksternal (External HDD)</h3>
+        <p>
+          Merupakan varian eksternal dari HDD internal; sering menggunakan
+          antarmuka USB atau eSATA untuk konektivitas.
+        </p>
+        <p>Hard Disk Drive (HDD) atau hard drive memiliki fungsi serupa dengan flashdisk tetapi dengan ukuran fisik yang lebih besar dan kapasitas penyimpanan yang lebih luas. HDD terbagi menjadi dua jenis, yaitu internal dan eksternal.
+HDD internal terpasang di dalam komputer, sementara HDD eksternal dapat dibawa ke mana saja sebagai alat penyimpanan tambahan. HDD sering digunakan untuk menyimpan aplikasi, software, dan berbagai file dalam jumlah besar. Namun, jika HDD mengalami kerusakan, data yang tersimpan bisa hilang dan sulit dipulihkan.</p>
+
+
+        <h3>4. Media Optik (CD / DVD / Blu-ray)</h3>
+        <p>Media optik adalah alat penyimpanan data eksternal yang menggunakan sinar laser untuk membaca dan menulis data pada permukaan cakram. Data disimpan dalam bentuk pola-pola kecil (pit dan land) yang diinterpretasikan oleh perangkat pembaca (seperti CD/DVD drive). Media optik umumnya digunakan untuk menyimpan musik, video, perangkat lunak, dan data lainnya.</p>
+        <p>
+          Dikembangkan oleh Philips &amp; Sony (akhir 1970-an) → format CD,
+          dilanjutkan DVD dan Blu-ray untuk kebutuhan kapasitas lebih besar
+          (multimedia, distribusi film, dsb.).
+        </p>
+
+        <h3>5. Flash Memory: USB Flash Drive &amp; External SSD</h3>
+        <p>Flashdisk adalah perangkat penyimpanan eksternal yang terhubung melalui port USB dan dapat menyimpan berbagai format file, seperti dokumen, foto, dan video. Bentuknya yang kecil membuatnya praktis dibawa ke mana saja. 
+Saat ini, kapasitas flashdisk bervariasi dari 512MB hingga 1TB. Namun, perangkat ini rentan terhadap virus, yang dapat membuat data tidak terbaca atau bahkan hilang secara permanen.</p>
+        <p>
+          Flash memory (penemu awal: Fujio Masuoka) menjadi dasar USB drive
+          komersial pada awal 2000-an. External SSD menggabungkan teknologi
+          flash dengan antarmuka cepat (mis. USB 3.1, USB-C, Thunderbolt) untuk
+          kinerja tinggi.
+        </p>
+      </section>
+    <div class="grid">
+      <main>
+        <!-- ==========================
+             3. EKSTERNAL MEMORI
+        ============================ -->
+        <section id="intro">
+          <h2> Eksternal Memori</h2>
+          <p>
+            Eksternal memori merupakan media penyimpanan yang digunakan di luar
+            memori utama komputer. Media ini berfungsi menyimpan data berkapasitas
+            besar, melakukan backup, dan memindahkan data antar perangkat. 
+            Jenis-jenisnya meliputi hard disk drive (HDD), solid state drive (SSD),
+            serta sistem gabungan seperti RAID.
+          </p>
+          <p>
+            Menurut <em>Stallings (2018)</em>, eksternal memori menjadi penting karena 
+            memori utama memiliki keterbatasan kapasitas dan volatilitas. 
+            Oleh karena itu, dibutuhkan media penyimpanan sekunder yang permanen 
+            dan efisien untuk menyimpan data dalam jangka panjang.
+          </p>
+        </section>
+
+        <!-- ==========================
+             3.1 MAGNETIK DISK
+        ============================ -->
+        <section id="hdd">
+          <h2>a.) Magnetik Disk (Hard Disk Drive / HDD)</h2>
+          <p>
+            Hard Disk Drive (HDD) adalah perangkat penyimpanan berbasis 
+            <strong>magnetik</strong> yang menggunakan piringan berputar (platter) 
+            dan kepala baca/tulis (read/write head). 
+            Data disimpan dalam bentuk medan magnet di permukaan platter.
+          </p>
+          <p><strong>Komponen utama HDD</strong> meliputi:</p>
+          <ul>
+            <li><strong>Platter:</strong> Piringan logam yang dilapisi bahan magnetik.</li>
+            <li><strong>Spindle:</strong> Poros pemutar platter dengan kecepatan tertentu (RPM).</li>
+            <li><strong>Actuator Arm:</strong> Lengan yang menggerakkan head untuk membaca/menulis data.</li>
+            <li><strong>Read/Write Head:</strong> Kepala yang melakukan proses magnetisasi data.</li>
+          </ul>
+          <p>
+            Kecepatan HDD diukur dari <strong>RPM (Revolutions Per Minute)</strong>. 
+            Semakin tinggi RPM (misalnya 7200 RPM), semakin cepat proses membaca dan menulis data. 
+            Meski kapasitasnya besar dan harganya relatif murah, HDD lebih lambat 
+            dan rentan rusak karena komponen mekanik di dalamnya.
+          </p>
+          <blockquote>
+            “Teknologi penyimpanan magnetik masih efisien untuk data berkapasitas besar 
+            dengan biaya rendah.” — <em>Tanenbaum & Bos (2015)</em>
+          </blockquote>
+        </section>
+
+        <!-- ==========================
+             3.2 RAID
+        ============================ -->
+        <section id="raid">
+          <h2>b.) Redundant Array of Independent Disks (RAID)</h2>
+          <p>
+            RAID adalah sistem penyimpanan yang menggabungkan beberapa disk 
+            menjadi satu kesatuan logis untuk meningkatkan performa dan keandalan. 
+            Teknologi ini bekerja dengan konsep <em>striping</em>, <em>mirroring</em>, 
+            dan <em>parity</em>.
+          </p>
+          <p>Beberapa level RAID yang umum:</p>
+          <ul>
+            <li><strong>RAID 0:</strong> Striping data ke beberapa disk, meningkatkan performa, tetapi tanpa perlindungan data.</li>
+            <li><strong>RAID 1:</strong> Mirroring, menduplikasi data ke dua disk untuk keamanan.</li>
+            <li><strong>RAID 5:</strong> Kombinasi striping dan parity, butuh minimal tiga disk.</li>
+            <li><strong>RAID 6:</strong> Mirip RAID 5, tapi dapat menahan kegagalan dua disk sekaligus.</li>
+            <li><strong>RAID 10:</strong> Gabungan RAID 1 dan 0, memberikan kecepatan dan redundansi.</li>
+          </ul>
+          <p>
+            RAID digunakan secara luas pada server, sistem NAS, dan pusat data 
+            karena meningkatkan kinerja serta melindungi data dari kegagalan disk.
+            Namun, RAID bukan pengganti backup — kehilangan data tetap bisa terjadi
+            jika seluruh sistem rusak.
+          </p>
+          <blockquote>
+            “RAID dikembangkan untuk meningkatkan performa dan keandalan penyimpanan 
+            dengan menggabungkan beberapa disk menjadi satu sistem.” — 
+            <em>Patterson, Gibson, & Katz (1988)</em>
+          </blockquote>
+        </section>
+
+        <!-- ==========================
+             3.3 SOLID STATE DRIVE
+        ============================ -->
+        <section id="ssd">
+          <h2>c.) Solid State Drives (SSD)</h2>
+          <p>
+            SSD adalah media penyimpanan berbasis <strong>memori flash</strong> 
+            tanpa komponen bergerak. Tidak seperti HDD yang menggunakan piringan magnetik,
+            SSD menyimpan data dalam chip memori NAND dan diatur oleh controller internal.
+          </p>
+          <p><strong>Kelebihan SSD</strong>:</p>
+          <ul>
+            <li>Kecepatan baca/tulis sangat tinggi.</li>
+            <li>Tidak berisik dan tahan terhadap guncangan.</li>
+            <li>Konsumsi daya lebih rendah.</li>
+            <li>Waktu boot sistem jauh lebih cepat.</li>
+          </ul>
+          <p>
+            <strong>Kekurangan SSD</strong> adalah harga per gigabyte yang masih lebih tinggi
+            dan umur tulis yang terbatas. Namun, dengan teknologi <em>wear leveling</em> 
+            dan manajemen <em>TRIM</em>, daya tahannya terus meningkat.
+          </p>
+          <blockquote>
+            “SSD menjadi tonggak penting dalam evolusi penyimpanan 
+            karena mampu meningkatkan performa sistem secara keseluruhan.” — 
+            <em>Laudon & Laudon (2020)</em>
+          </blockquote>
+        </section>
+
+        <!-- ==========================
+             PERBANDINGAN HDD VS SSD
+        ============================ -->
+        <section id="compare">
+          <h2>Perbandingan HDD vs SSD</h2>
+          <table class="compare" border="1" cellpadding="6">
+            <tr>
+              <th>Aspek</th>
+              <th>HDD</th>
+              <th>SSD</th>
+            </tr>
+            <tr>
+              <td>Kecepatan</td>
+              <td>Lambat (mekanik)</td>
+              <td>Sangat cepat (flash memory)</td>
+            </tr>
+            <tr>
+              <td>Kapasitas</td>
+              <td>Besar dan murah</td>
+              <td>Lebih kecil dan mahal</td>
+            </tr>
+            <tr>
+              <td>Daya Tahan</td>
+              <td>Rentan terhadap guncangan</td>
+              <td>Tahan terhadap guncangan</td>
+            </tr>
+            <tr>
+              <td>Suara</td>
+              <td>Berisik</td>
+              <td>Hening</td>
+            </tr>
+            <tr>
+              <td>Konsumsi Daya</td>
+              <td>Tinggi</td>
+              <td>Rendah</td>
+            </tr>
+          </table>
+        </section>
+
+        <!-- ==========================
+             REKOMENDASI
+        ============================ -->
+        <section id="recommend">
+          <h2>Rekomendasi Penggunaan</h2>
+          <ul>
+            <li><strong>Laptop / Komputer pribadi:</strong> Gunakan SSD untuk sistem operasi dan aplikasi utama.</li>
+            <li><strong>Penyimpanan besar / backup:</strong> Gunakan HDD eksternal untuk data besar.</li>
+            <li><strong>Server / NAS:</strong> Gunakan kombinasi RAID dengan HDD NAS-rated untuk keandalan tinggi.</li>
+          </ul>
+        </section>
+        <section id="refs">
+          <h2>Referensi</h2>
+          <ol>
+          
+          </ol>
+        </section>
+      </main>
+    </div>
+  </div>
+</div>
+
+      <section>
+        <h2>Perbandingan Singkat</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Media</th>
+              <th>Era</th>
+              <th>Klasifikasi</th>
+              <th>Kelebihan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pita Magnetik</td>
+              <td>1950-an — sekarang (arsip)</td>
+              <td>Magnetik</td>
+              <td>Murah per byte, cocok arsip</td>
+            </tr>
+            <tr>
+              <td>Floppy Disk</td>
+              <td>1970-an — 1990-an</td>
+              <td>Magnetik</td>
+              <td>Portabel pada zamannya</td>
+            </tr>
+            <tr>
+              <td>Hard Disk / External HDD</td>
+              <td>1957 — sekarang</td>
+              <td>Magnetik</td>
+              <td>Kapasitas besar, efisien</td>
+            </tr>
+            <tr>
+              <td>CD / DVD / Blu-ray</td>
+              <td>1980-an — 2000-an</td>
+              <td>Optik</td>
+              <td>Cocok distribusi &amp; backup</td>
+            </tr>
+            <tr>
+              <td>USB Flash / External SSD</td>
+              <td>2000 — sekarang</td>
+              <td>Solid-State</td>
+              <td>Cepat, tahan guncangan, portabel</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h2>Arah Modern: Cloud Storage ☁️ </h2>
+        <p>
+          Selain perangkat fisik, banyak pengguna beralih ke layanan cloud (mis.
+          Google Drive, Dropbox, OneDrive) untuk kemudahan akses lintas
+          perangkat, kolaborasi, dan redundansi data. Cloud bukan media
+          fisik—melainkan layanan yang menyimpan data pada server terdistribusi.
+        </p>
+        <p>
+          "Cloud Computing adalah sebuah model komputasi / computing, dimana sumber daya seperti processor / computing power, storage, network, dan software menjadi abstrak dan diberikan sebagai layann di jaringan / internet menggunakan pola akses remote. Model billing dari layanan in umumnya mirip dengan modem layanan publik. Ketersediaan on-demand sesuai kebutuhkan, mudah untuk di kontrol, dinamik dan skalabilitas yang hampir tanpa limit adalah beberapa atribut penting dari cloud computing(Purbo, 2011). "
+        </p>
+      </section>
+      <section>
+        <h2>Memahami Pentingnya Arsitektur Komputer 🖥️</h2>
+        <p>Seorang profesional di bidang komputer tidak dapat menganggap komputer hanya sebagai “kotak hitam” yang sekadar menjalankan program. Diperlukan pemahaman yang mendalam tentang arsitektur komputer, yang mencakup komponen fungsional sistem, karakteristik, serta kinerja dan interaksi antarbagian komputer. Pemahaman ini membantu programmer dan perancang sistem dalam menyusun program yang lebih efisien dan memilih sistem dengan mempertimbangkan trade-off antar komponen.</p>
+        <p>Arsitektur komputer berfokus pada atribut yang berpengaruh langsung terhadap eksekusi logis suatu program, seperti set instruksi, tipe data, mekanisme I/O, dan teknik pengalamatan memori. Sementara itu, organisasi komputer lebih menyoroti bagaimana komponen fisik (hardware) bekerja sama untuk mengeksekusi instruksi tersebut. Kombinasi keduanya menjadi dasar dalam perancangan sistem operasi dan perangkat lunak, karena prosesor dan software harus dirancang agar saling kompatibel.</p>
+        <p>Dalam sejarahnya, model arsitektur komputer Von Neumann (1946) menjadi fondasi utama bagi komputer modern. Arsitektur ini membagi sistem menjadi empat komponen utama, yaitu input, output, CPU (pemrosesan), dan memori. Struktur ini memungkinkan komputer menjalankan program tersimpan (stored-program concept), yang hingga kini menjadi dasar dari semua sistem komputer.</p>
+        <p>Dengan demikian, pemahaman arsitektur dan organisasi komputer sangat penting bagi para ahli teknologi informasi, karena menentukan bagaimana hardware dan software berinteraksi untuk mencapai kinerja optimal, efisiensi, serta kompatibilitas dalam pengembangan teknologi komputer yang terus berkembang.</p>
+      </section>
+      <div class="container">
+      <h2>Bagaimana Siklus Pemrosesan Data Berlangsung?🤷‍♂️</h2>
+      <p>Siklus pemrosesan data adalah serangkaian langkah yang
+dilalui data dari pengumpulan, penggunaan hingga penyimpanan.
+Dalam konteks organisasi dan arsitektur komputer, siklus ini sangat
+penting karena mempengaruhi bagaimana data dikelola dan diolah
+untuk menghasilkan informasi yang berguna.</p>
+<h3> Berikut adalah uraian mengenai tahapan siklus pemrosesan
+data (Saputra et al., 2018).</h3>
+<h4>1. Pengumpulan Data (Collection)</h4>
+<p>Data dikumpulkan dari berbagai sumber, seperti survei,
+sensor, atau transaksi. Pengumpulan data yang akurat dan
+relevan adalah langkah awal yang krusial dalam siklus ini.</p>
+<h4>2. Persiapan Data (Preparation)</h4>
+<p>Setelah data dikumpulkan, tahap ini melibatkan
+pembersihan dan pengorganisasian data untuk menghilangkan
+kesalahan atau duplikasi. Data yang bersih dan terstruktur siap
+untuk diproses lebih lanjut.</p>
+<h4>3. Input Data</h4>
+<p>Data yang telah dipersiapkan dimasukkan ke dalam
+sistem pemrosesan. Proses input memastikan bahwa data
+tersedia dalam format yang dapat diproses oleh sistem
+komputer.</p>
+<h4>4. Pemrosesan Data (Processing)</h4>
+<p>Ini adalah tahap inti di mana data diolah menggunakan
+metode tertentu untuk menghasilkan informasi. Pemrosesan
+dapat melibatkan analisis statistik, pemodelan, atau pengolahan
+data lainnya.</p>
+<h4>5. Output Data(outpu)</h4>
+<p>Hasil dari pemrosesan data disajikan dalam bentuk
+informasi yang dapat digunakan, seperti laporan, grafik, atau
+dashboard. Output ini harus relevan dan dapat ditindaklanjuti
+oleh pengguna.</p>
+<h4>6. Penyimpanan Data (Storage and Distribution)</h4>
+<p>Informasi yang dihasilkan disimpan untuk digunakan di
+masa mendatang dan didistribusikan kepada pihak-pihak yang
+membutuhkan. Penyimpanan yang efisien memungkinkan</p>
+  
+  </div>
+  <img src="images/1719997117574-siklus-pemrosesan-data-yang-benar.png" srcset="images/1719997117574-siklus-pemrosesan-data-yang-benar.png 800w, images/1719997117574-siklus-pemrosesan-data-yang-benar.png 400w" sizes="(max-width:800px) 90vw, 60vw" alt="Gambar Siklus Pemrosesan Data" style="max-width: 60%; height: auto; border-radius: 8px; margin-top: 12px; display:flex; justify-content: center; align-items:center;" />
+
+      <section class="refs">
+        <h2>Referensi (Wesbsite)</h2>
+        <ul>
+          <li>
+            <a
+              href="https://www.ibm.com/history/floppy-disk"
+              target="_blank"
+              rel="noopener"
+              >IBM — The History of the Floppy Disk</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.computerhistory.org/timeline/memory-storage/"
+              target="_blank"
+              rel="noopener"
+              >Computer History Museum — Memory &amp; Storage Timeline</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://en.wikipedia.org/wiki/History_of_hard_disk_drives"
+              target="_blank"
+              rel="noopener"
+              >Wikipedia — History of Hard Disk Drives</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://spectrum.ieee.org/thumb-drive"
+              target="_blank"
+              rel="noopener"
+              >IEEE Spectrum — Who Really Invented the Thumb Drive?</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://obsoletemedia.org/data/data-timeline/"
+              target="_blank"
+              rel="noopener"
+              >Obsolete Media — Data Media Timeline</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.fujifilm.com/products/memory/technology/"
+              target="_blank"
+              rel="noopener"
+              >Fujifilm — The History of Flash Memory</a >
+          </li>
+          <li>
+            <a
+              href="https://www.backblaze.com/blog/history-of-hard-drives/"
+              target="_blank"
+              rel="noopener"
+              >Backblaze — A History of Hard Drives</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.howtogeek.com/403621/what-is-cloud-storage/"
+              target="_blank"
+              rel="noopener"
+              >How-To Geek — What is Cloud Storage?</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://www.lifewire.com/history-of-data-storage-5184906"
+              target="_blank"
+              rel="noopener"
+              >Lifewire — A Brief History of Data Storage</a
+            >
+          </li>
+          <li>
+            <a href="https://qwords.com/blog/perbedaan-ssd-dan-hdd/" target="_blank" rel="noopener">Qwords — Perbedaan SSD dan HDD</a>
+          </li>
+        </ul>
+      </section>
+      <div class="refs">
+        <h3>Referensi (Journal)</h3>
+        <ul>
+          <li>
+         Manalu, A. S., & Sitanggang, S. S. (2019). Perancangan Dan Implementasi Private Cloud Storage Dengan Owncloud Pada Jaringan Lokal Menggunakan Virtualbox. J. Comput. Networks, Archit. High-Performance Comput, 1(2), 60-71.
+
+          </li>
+          <li>
+            Rizka, A. (2022). ORGANISASI DAN ARSITEKTUR KOMPUTER . Penerbit Tahta Media. Retrieved from https://tahtamedia.co.id/index.php/issj/article/view/213.
+          </li>
+          <li>
+            Andaria, A. C., Wijaksono, B. A., Sugara, E. P. A., Farizy, S., Nurmuslimah, S., Hartawan, M. S., ... & Handayani, T. (2024). Organisasi Dan Arsitektur Komputer. Informatika, 10(1), 1-10.
+          </li>
+          <li>Mufida, E., Leidiyana, H., Rachmawati, E., & Hertyana, H. Arsitektur Komputer.</li>
+           <li>Stallings, W. (2018). <em>Computer Organization and Architecture: Designing for Performance</em>. Pearson Education.</li>
+            <li>Tanenbaum, A. S., & Bos, H. (2015). <em>Modern Operating Systems</em>. Pearson.</li>
+            <li>Patterson, D. A., Gibson, G., & Katz, R. H. (1988). <em>A Case for Redundant Arrays of Inexpensive Disks (RAID)</em>. ACM SIGMOD.</li>
+            <li>Laudon, K. C., & Laudon, J. P. (2020). <em>Management Information Systems: Managing the Digital Firm</em>. Pearson.</li>
+        </ul>
+      </div>
+
+      <footer>
+        <p>
+          Artikel Blog Spot  ini disusun berdasarkan tugas:
+          <em
+            >Tugas Mata Kuliah Arsitektur dan Organisasi Komputer — Muhammad
+            Naufal Fadhillah NIM (127050023) Mahasiswa Universitas Sunan Gunung Djati Jurusan Teknik Informatika Angkatan 2024</em
+          >.<strong>naufadhillah@gmail.com<strong> </p>
+      </footer>
+    </div>
+
+    <script>
+      // Mobile nav toggle
+      (function(){
+        const btn = document.querySelector('.nav-toggle');
+        const nav = document.getElementById('navLinks');
+        if(btn && nav){
+          btn.addEventListener('click',()=>{
+            const open = nav.classList.toggle('open');
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+        }
+      
+        // Smooth scroll and close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(a=>{
+          a.addEventListener('click', function(e){
+            const href = this.getAttribute('href');
+            if(href && href.startsWith('#')){
+              e.preventDefault();
+              const id = href.slice(1);
+              const el = document.getElementById(id);
+              if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+            }
+            // close mobile nav if open
+            if(nav && nav.classList.contains('open')){
+              nav.classList.remove('open');
+              if(btn) btn.setAttribute('aria-expanded','false');
+            }
+          });
+        });
+      })();
+
+      function downloadHTML() {
+        const filename = "artikel_penyimpanan_data.html";
+        const content = document.documentElement.outerHTML;
+        const blob = new Blob([content], { type: "text/html" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+      // Back-to-top button and scroll spy
+      (function(){
+        const back = document.createElement('button');
+        back.id = 'backToTop';
+        back.title = 'Kembali ke atas';
+        back.innerText = '↑';
+        document.body.appendChild(back);
+
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const sections = Array.from(navLinks).map(a=> document.getElementById(a.getAttribute('href')?.slice(1))).filter(Boolean);
+
+        function onScroll(){
+          const y = window.scrollY;
+          if(y>300) back.style.display = 'block'; else back.style.display = 'none';
+
+          // active link
+          let currentId = null;
+          for(const s of sections){
+            const rect = s.getBoundingClientRect();
+            if(rect.top <= 80 && rect.bottom > 80){ currentId = s.id; break; }
+          }
+          navLinks.forEach(a=>{
+            a.classList.toggle('active', a.getAttribute('href') === ('#'+currentId));
+          });
+        }
+
+        window.addEventListener('scroll', onScroll, {passive:true});
+        back.addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
+        // initial
+        onScroll();
+      })();
+    </script>
+  </body>
+</html>
